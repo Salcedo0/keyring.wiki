@@ -37,4 +37,4 @@ Es una aplicación FullStack: un frontend SPA en Vue 3 que consume una API REST 
 ## Enlaces
 
 - Repositorio: https://github.com/Salcedo0/keyring
-- Aplicación desplegada (GCP): http://IP_DE_LA_VM
+- Aplicación desplegada (GCP): http://34.121.178.26

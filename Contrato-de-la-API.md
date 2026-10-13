@@ -12,8 +12,8 @@ Si algo cambia, se cambia **primero aquí** y luego en el código de los dos lad
 - **URL base:** `${VITE_API_BASE_URL}/api` (por defecto `http://localhost:3000/api`).
 - **Formato:** JSON. Los nombres de los campos van en camelCase y en español, como en este
   documento.
-- **Autenticación:** todas las rutas, excepto `POST /auth/ingresar` y `POST /auth/registrarse`,
-  requieren el encabezado `Authorization: Bearer <token>`. El token dura 8 horas.
+- **Autenticación:** todas las rutas, excepto `GET /` (estado de la API), `POST /auth/ingresar` y
+  `POST /auth/registrarse`, requieren el encabezado `Authorization: Bearer <token>`. El token dura 8 horas.
 - **Fechas:** texto `AAAA-MM-DD` (ej. `2026-09-30`), sin hora. **Meses:** `AAAA-MM`.
 - **Dinero:** número entero en pesos colombianos (COP), sin decimales. Ej. `1840000`.
 - **Ids:** números enteros.
@@ -107,6 +107,14 @@ interface Transaccion {
 
 ---
 
+## Estado de la API
+
+| Método | Ruta | Respuesta |
+| --- | --- | --- |
+| `GET` | `/` (o sea `/api`) | `{ "nombre": "KeyRing API", "estado": "ok" }`, sin token |
+
+---
+
 ## Autenticación
 
 ### `POST /auth/ingresar`
@@ -188,6 +196,9 @@ Respuesta `200`:
 
 `GuardarPropiedad` es `Propiedad` sin `id`. Todos los campos son obligatorios, incluida la
 ubicación (`latitud` y `longitud`).
+
+La respuesta también trae `usuarioId` (el dueño). Ese campo **no se reenvía** al guardar: un campo de
+más responde `400`.
 
 Una propiedad con contratos o transacciones no se puede eliminar: `409` con un `message` que lo
 explique.

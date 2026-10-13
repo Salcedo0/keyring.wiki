@@ -14,7 +14,7 @@ KeyRing es una aplicación web para propietarios de inmuebles en arriendo, tanto
 
 El proyecto tiene un frontend hecho en Vue 3 con TypeScript que consume una API REST propia hecha en Nest.js, con TypeORM y una base de datos SQLite. El inicio de sesión funciona con un token JWT. Todos los datos están en la base del backend y el frontend solo guarda la sesión. La aplicación se despliega con Docker en una máquina virtual de Google Cloud. Quedan por fuera de esta entrega las notificaciones, los pagos en línea y una aplicación móvil.
 
-Hay dos actores. El propietario crea su cuenta, maneja sus propiedades, contratos y transacciones, y consulta su dashboard; solo puede ver sus propios datos. El administrador, además, puede ver los usuarios registrados por rol y eliminar cuentas.
+Hay dos actores. El propietario crea su cuenta, maneja sus propiedades, contratos y transacciones, y consulta su dashboard; solo puede ver sus propios datos. El administrador, además, puede ver los usuarios registrados por rol, eliminar cuentas y consultar el reporte global del negocio, con las propiedades, los contratos activos y la utilidad de cada propietario.
 
 El beneficio es tener en un solo lugar la operación y la rentabilidad de cada inmueble, que normalmente está repartida entre plataformas de reservas, contratos en papel y hojas de cálculo.
 
@@ -26,9 +26,9 @@ El modelo tiene cuatro clases: Usuario, Propiedad, Contrato y Transaccion. La ex
 
 ## 4. Diagrama de arquitectura
 
-<a href="https://github.com/user-attachments/assets/dcf896a6-75c4-4a33-bbb1-c3263870e372"><img width="100%" alt="Diagrama de arquitectura del front-end" src="https://github.com/user-attachments/assets/dcf896a6-75c4-4a33-bbb1-c3263870e372" /></a>
+![Diagrama de arquitectura del front-end](images/entregable-2/arquitectura-frontend.png)
 
-El cliente entra desde el navegador y descarga la SPA. Desde ahí, el router decide qué página mostrar y protege las páginas internas y las de administrador. Las vistas usan componentes reutilizables (tablas, gráficos, filtros y mapas) y piden los datos a los services, que son los únicos que hablan con el backend a través de http.ts. Los composables guardan la lógica que se repite, como la sesión, y en dtos e interfaces está la forma de los datos que se envían y se reciben.
+El cliente entra desde el navegador y descarga la SPA. Desde ahí, el router decide qué página mostrar y protege las páginas internas y las de administrador. Las vistas usan componentes reutilizables (tablas, gráficos, filtros y mapas) y piden los datos a los services (clases con métodos estáticos), que son los únicos que hablan con el backend a través de http.ts. Los composables guardan la lógica que se repite, como la sesión, y en dtos e interfaces está la forma de los datos que se envían y se reciben.
 
 Los diagramas del backend y de cómo se conectan las dos partes están en [[Entregable 2|Entregable-2]].
 
@@ -48,4 +48,4 @@ Las observaciones de la sustentación se van agregando a esta tabla.
 ## Enlaces
 
 - GitHub: https://github.com/Salcedo0/keyring
-- GCP: http://IP_DE_LA_VM
+- GCP: http://34.121.178.26

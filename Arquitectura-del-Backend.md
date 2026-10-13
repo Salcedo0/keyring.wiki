@@ -19,13 +19,14 @@ cp .env.example .env      # y cambia los valores (ver la tabla de abajo)
 npm run start:dev
 ```
 
-La API queda en `http://localhost:3000/api`. La primera vez que arranca:
+La API queda en `http://localhost:3000/api` (`GET /api` responde que está corriendo). Al arrancar:
 
-- crea el archivo `database.sqlite` con sus cuatro tablas (`usuario`, `propiedad`, `contrato`,
-  `transaccion`);
-- crea el **primer administrador** con `ADMIN_CORREO` y `ADMIN_CONTRASENA`.
+- aplica las migraciones pendientes (la primera vez crea `database.sqlite` con sus cuatro tablas:
+  `usuario`, `propiedad`, `contrato` y `transaccion`);
+- si no hay ningún ADMIN, crea el **primer administrador** con `ADMIN_CORREO` y `ADMIN_CONTRASENA`.
 
-No crea propiedades, contratos ni transacciones: esos los registra cada usuario.
+No crea propiedades, contratos ni transacciones: esos los registra cada usuario. Para tener datos de
+ejemplo: `npm run demo` (ver la tabla de comandos).
 
 ### Variables de entorno
 
@@ -37,6 +38,7 @@ No crea propiedades, contratos ni transacciones: esos los registra cada usuario.
 | `PORT` | No | Puerto (por defecto `3000`). |
 | `CORS_ORIGIN` | No | Direcciones del front que pueden llamar a la API, separadas por coma. |
 | `SQLITE_PATH` | No | Dónde guardar la base de datos (en Docker, en un volumen). |
+| `DEMO_NOMBRE`, `DEMO_CORREO`, `DEMO_CONTRASENA` | Para `npm run demo` | Propietario de demostración. Si ya existe, se borra con sus datos y se crea de nuevo. |
 
 ### Comandos
 
@@ -46,6 +48,10 @@ No crea propiedades, contratos ni transacciones: esos los registra cada usuario.
 | `npm run build` | Compila a `dist/` |
 | `npm run start:prod` | Corre lo compilado (`node dist/main.js`) |
 | `npm run format` | Formatea con Prettier |
+| `npm run lint` | Revisa el código con Oxlint |
+| `npm run demo` | Crea el propietario de demostración con un año de datos |
+| `npm run migration:generate -- src/migrations/Nombre` | Genera una migración a partir de los cambios en las entidades |
+| `npm run migration:run` / `migration:revert` | Aplica las pendientes / deshace la última |
 
 ---
 
@@ -58,11 +64,15 @@ src/
 ├── main.ts                 Arranque: CORS, prefijo /api y validación de todo lo que llega
 ├── app.module.ts           Une los módulos, la base de datos, JWT y el guard global
 ├── entorno.ts              Carga el .env antes que todo lo demás
+├── data-source.ts          Configuración de la base (la usan la API y el CLI de migraciones)
+├── demo.ts                 npm run demo: crea el propietario de demostración
+├── migrations/             Las migraciones de TypeORM (se aplican solas al arrancar)
 ├── comun/                  Lo que usan todos los módulos
 │   ├── autenticacion.guard.ts   Revisa el token (y el rol) en cada petición
 │   ├── decoradores.ts           @Publica(), @SoloAdmin(), @UsuarioActual()
 │   ├── sesion.ts                Qué va dentro del token
 │   └── validaciones.ts          @EsFecha() y @EsMes()
+├── home/                   GET /api: dice si la API está corriendo (pública)
 ├── autenticacion/          POST /auth/ingresar y POST /auth/registrarse
 ├── usuarios/               Cuentas y roles (rutas solo para ADMIN)
 ├── propiedades/
@@ -102,7 +112,7 @@ La comparación paso a paso con la guía, y la justificación de cada cosa que s
 
 | Decorador | Efecto | Dónde se usa |
 | --- | --- | --- |
-| `@Publica()` | La ruta no pide token | Login y registro |
+| `@Publica()` | La ruta no pide token | Login, registro y `GET /api` |
 | `@SoloAdmin()` | Además del token, exige el rol `ADMIN` | Usuarios y Reporte global |
 
 Dentro de un controlador, `@UsuarioActual()` entrega el usuario del token. Así cada servicio
@@ -127,6 +137,7 @@ iniciada. El porqué de esta decisión está en [Decisiones](Decisiones)
 | Recurso que no existe o es de otro usuario | `404` |
 | Campo inválido o de más en el cuerpo | `400` con el nombre del campo |
 | Contrato con fecha de fin antes de la de inicio | `400` |
+| Dashboard con la fecha "hasta" antes de "desde" | `400` |
 | Transacción con una categoría que no existe o de otro tipo (ingreso/gasto) | `400` |
 | Transacción con un contrato de otra propiedad | `400` |
 | Correo ya registrado | `409` |

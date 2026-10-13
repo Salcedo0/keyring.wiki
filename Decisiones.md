@@ -161,3 +161,21 @@ componentes del dashboard. Los cálculos se hacen en el back, como en el dashboa
 **Qué se descartó:** volver a crear `Categoria` como tabla (rompía las cuatro clases) o una página
 de "configuración" sin contenido real (relleno).
 
+---
+
+## D10. El esquema de la base cambia con migraciones, no con `synchronize`
+
+**Contexto:** al principio TypeORM ajustaba las tablas solo al arrancar (`synchronize: true`). Con la
+aplicación desplegada en la VM, un cambio en una entidad podía borrar columnas o datos sin avisar.
+
+**Decisión:** `synchronize` está apagado y el esquema solo cambia con migraciones de TypeORM
+(`src/migrations`). La API aplica sola las pendientes al arrancar (`migrationsRun`), así que en la VM
+basta con `git pull && ./deploy.sh`. La configuración de la base vive una sola vez en
+`data-source.ts`, que comparten la API y el CLI de migraciones.
+
+**Por qué:** cada cambio del esquema queda escrito, se revisa en el PR y se puede deshacer
+(`npm run migration:revert`). Es lo recomendado para producción y protege los datos de la VM.
+
+**Qué se descartó:** dejar `synchronize` en producción (riesgo de perder datos) o crear las tablas a
+mano con SQL (se desincroniza de las entidades).
+

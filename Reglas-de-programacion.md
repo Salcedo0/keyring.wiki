@@ -9,6 +9,7 @@ Si un PR no sigue estas reglas, el arquitecto lo devuelve con el enlace a la reg
 2. Funciones cortas, con una sola tarea y retorno temprano.
 3. Comentarios solo para explicar un porqué. No se deja código comentado.
 4. Toda variable de entorno está en el `.env.example`; el `.env` real nunca se sube.
+5. `npm run lint` y `npm run build` pasan sin errores antes de abrir un PR.
 
 ## Frontend (Vue 3)
 
@@ -26,12 +27,12 @@ Si un PR no sigue estas reglas, el arquitecto lo devuelve con el enlace a la reg
 2. Los cálculos van en un `computed` con nombre, no en el `template`.
 
 **Servicios**
-1. Cada recurso tiene su archivo `XService.ts`; cada función exportada hace una sola petición y devuelve datos tipados.
+1. Cada recurso tiene su clase `XService` en `XService.ts`, con métodos `static async` (`PropiedadService.obtenerPropiedades()`). Cada método hace una sola petición y devuelve datos tipados. Si se pasa como callback, se envuelve: `useConsulta(() => PropiedadService.obtenerPropiedades(), [])`.
 2. Solo los servicios conocen las rutas de la API. Solo `http.ts` conoce la dirección del servidor, el token y la traducción de errores.
 
 **Interfaces y DTO**
-1. La forma de lo que llega del back está en `src/interfaces/`.
-2. La forma de lo que se envía al back está en `src/dtos/`.
+1. Lo que llega del back son `interface` en `src/interfaces/`. La principal de cada archivo se llama igual que el archivo: `PropiedadInterface` en `PropiedadInterface.ts`. Los tipos auxiliares conservan su nombre (`TipoPropiedad`, `FiltrosContratos`).
+2. Lo que se envía al back son `type` en `src/dtos/` (`GuardarPropiedadDTO`, `IngresoDTO`).
 
 **Datos**
 1. El frontend no inventa datos: nada de semillas ni listas de negocio escritas a mano. Solo los textos de los enums viven en `utils/etiquetas.ts`.
