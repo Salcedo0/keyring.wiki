@@ -22,28 +22,11 @@ El logo combina una llave y una casa: el llavero (*keyring*) del propietario. El
 
 ## 3. Diagrama de clases
 
-El diagrama de clases del dominio (4 clases: Usuario, Propiedad, Contrato, Transaccion) está en [[Entregable 2|Entregable-2]], con el detalle de las enumeraciones y las reglas del modelo.
+<img width="677" height="814" alt="image" src="https://github.com/user-attachments/assets/ced5ed61-813c-482a-b5af-68e93e45e6f5" />
 
 ## 4. Diagrama de arquitectura
 
-```mermaid
-flowchart LR
-  subgraph NAV["Navegador · SPA Vue 3"]
-    V["Vistas"] --> C["Componentes"]
-    V --> S["Servicios"]
-    S --> H["http.ts (axios + token)"]
-  end
-  subgraph VM["VM de GCP · docker compose"]
-    N["frontend: nginx, puerto 80"]
-    subgraph API["backend: Nest.js, puerto 3000"]
-      G["Guard JWT"] --> CT["Controladores"] --> SV["Servicios"] --> R["Repositorios TypeORM"]
-    end
-    DB[("SQLite en el volumen /data")]
-  end
-  N -- "entrega la SPA" --> V
-  H -- "HTTP/JSON en /api" --> G
-  R --> DB
-```
+<img width="994" height="846" alt="image" src="https://github.com/user-attachments/assets/dcf896a6-75c4-4a33-bbb1-c3263870e372" />
 
 - **Cliente–servidor.** nginx solo entrega los archivos de la SPA y devuelve `index.html` para cualquier ruta del router. Desde ahí el navegador le habla directo a la API: JSON por HTTP, con el token en el encabezado `Authorization`.
 - **Despliegue.** Dos contenedores con `docker compose`; la base vive en un volumen para no perderse al reconstruir.
