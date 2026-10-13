@@ -19,13 +19,13 @@ Es una aplicación FullStack: un frontend SPA en Vue 3 que consume una API REST 
 - [[Entregable]] — logo, modelo verbal, diagrama de clases, diagrama de arquitectura y correcciones del E1.
 - [[Guía de estilo|Guia-de-estilo]] — formato del código y nombres del frontend.
 - [[Reglas de programación|Reglas-de-programacion]] — reglas por categoría del frontend.
-- [[Pantallazos]] — las secciones más importantes de la aplicación.
 
 ## Entregable 1 — Parte 2 (FullStack)
 
 - [[Entregable 2|Entregable-2]] — diagrama de clases y los tres diagramas de arquitectura (simplificado, Front-end y Back-end).
 - [[Guía de estilo (Back-end)|Guia-de-estilo-Backend]] — idioma, nombres, formato y orden del proyecto Nest.js.
 - [[Reglas de programación (Back-end)|Reglas-de-programacion-Backend]] — reglas por categoría del proyecto Nest.js.
+- [[Pantallazos]] — las secciones más importantes de la aplicación.
 
 ## Documentación técnica
 
