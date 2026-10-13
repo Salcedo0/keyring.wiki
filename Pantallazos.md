@@ -1,21 +1,27 @@
 # Pantallazos
 
-Las tres secciones más importantes de la aplicación. Las capturas finales se toman contra la instancia de GCP con los datos de demostración cargados (issues #8 y #12); esta página se actualiza en cuanto el despliegue esté en el aire.
+Las tres secciones más importantes de la aplicación, y la página de administración que resume todo el negocio. Las capturas son de la aplicación corriendo con datos de demostración.
 
-## Dashboard
+## 1. Dashboard
 
-Indicadores del periodo, ingresos vs. gastos por mes, gastos por categoría y últimas transacciones, filtrables por propiedad y fechas.
+Indicadores del periodo (ingresos, gastos, utilidad neta y contratos activos), ingresos vs. gastos por mes, gastos por categoría y últimas transacciones. Se filtra por propiedad y por rango de fechas. Todos los cálculos los hace el back.
 
-*(Captura pendiente del despliegue en GCP)*
+![Dashboard](images/pantallazos/dashboard.png)
 
-## Transacciones
+## 2. Transacciones
 
-Filtros por propiedad, tipo, categoría y mes; total por categoría y tabla de movimientos.
+Filtros por propiedad, tipo, categoría y mes; total por categoría y la tabla de movimientos, con editar y eliminar.
 
-*(Captura pendiente del despliegue en GCP)*
+![Transacciones](images/pantallazos/transacciones.png)
 
-## Propiedades
+## 3. Propiedades
 
-Tabla de propiedades y su ubicación en el mapa.
+Tabla de propiedades y su ubicación en el mapa (Leaflet y OpenStreetMap).
 
-*(Captura pendiente del despliegue en GCP)*
+![Propiedades](images/pantallazos/propiedades.png)
+
+## Administración: Reporte global
+
+Solo para el ADMIN. Propiedades, contratos activos, ingresos, gastos y utilidad de cada propietario, con los totales del negocio. La otra página de administración es **Usuarios**.
+
+![Reporte global](images/pantallazos/reporte-global.png)

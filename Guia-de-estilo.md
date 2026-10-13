@@ -30,3 +30,25 @@ Configuración en `frontend/.prettierrc.json`: 2 espacios, comillas simples, sin
 El código va en español, sin tildes ni eñes en los identificadores (`contrasena`). Los textos que ve el usuario sí llevan tildes.
 
 Para acciones iguales, el mismo verbo: `obtener…` pide datos al back; `crear…`, `actualizar…` y `eliminar…` escriben; `cargar…` es una vista que pide datos y actualiza su estado; `guardar…` es un formulario que decide si crea o actualiza.
+
+## Orden dentro de un componente
+
+Siempre el mismo orden en el `<script setup lang="ts">`, para encontrar todo rápido: 1. `import` · 2. `props`, `emits` y `defineModel` · 3. estado (`ref`, `reactive`, `useConsulta`) · 4. `computed` · 5. funciones · 6. `onMounted` y `watch`.
+
+## Comentarios
+
+- En español, siempre. Explican el **porqué**, no el qué.
+- Cada función exportada de `services/` y `utils/` lleva **un comentario `/** … */` de una línea** que dice qué hace. **Sin `@param` ni `@returns`**: el tipo y el nombre ya los dice la firma.
+- No se deja código comentado ni `TODO` sueltos.
+
+```ts
+/** Lista los contratos. Los filtros en null no se envían (el back devuelve todos). */
+export async function obtenerContratos(filtros?: Partial<FiltrosContratos>): Promise<Contrato[]> {
+```
+
+## Estilos
+
+- Tailwind. Los colores de la marca se definen una sola vez en `assets/css/principal.css`, con nombres que dicen para qué sirven: `marca`, `tinta`, `fondo`, `ingreso`, `gasto`. **Prohibido escribir colores sueltos** (`#A35A44`) en los componentes.
+- Los gráficos usan los mismos colores desde `utils/paleta.ts` (Chart.js no lee las clases de Tailwind).
+- Las clases que se repiten tienen nombre propio en `principal.css`: `tarjeta`, `boton-primario`, `boton-secundario`, `campo`, `etiqueta`.
+- Títulos con Fraunces y texto con Figtree. El logo siempre se muestra con el componente `LogoKeyRing`.
