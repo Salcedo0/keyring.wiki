@@ -6,7 +6,7 @@ Si un PR no sigue estas reglas, el arquitecto lo devuelve con el enlace a la reg
 
 ## Módulos
 1. Un módulo por recurso, con `entities/`, `dto/`, `*.service.ts`, `*.controller.ts` y `*.module.ts`.
-2. `app.module.ts` solo conecta módulos; no tiene controladores ni servicios propios (salvo el `HomeModule`, que responde `GET /api`).
+2. `app.module.ts` solo conecta módulos; no tiene controladores ni servicios propios.
 
 ## Controladores
 1. Reciben, llaman al servicio y responden. Sin lógica.
@@ -21,9 +21,8 @@ Si un PR no sigue estas reglas, el arquitecto lo devuelve con el enlace a la reg
 1. Todo cuerpo y todo filtro se validan con un DTO (`class-validator`); un campo de más responde 400.
 2. Las reglas que se pueden expresar en SQL se repiten en la entidad con `@Check` o `unique`.
 
-## Migraciones
-1. El esquema solo cambia con migraciones (`npm run migration:generate`); `synchronize` está apagado.
-2. Una migración ya subida no se edita: se crea otra.
+## Base de datos
+1. TypeORM crea y ajusta las tablas a partir de las entidades (`synchronize`), así que todo cambio del esquema se hace en la entidad.
 
 ## Seguridad
 1. Las contraseñas se guardan con bcrypt; ninguna respuesta incluye el hash.
@@ -31,4 +30,4 @@ Si un PR no sigue estas reglas, el arquitecto lo devuelve con el enlace a la reg
 3. CORS solo acepta el origen del front (`CORS_ORIGIN`).
 
 ## Variables de entorno
-1. Toda variable que use el código está declarada en `backend/.env.example`, con un valor de ejemplo sin secretos reales.
+1. Toda variable que use el código está declarada en el `.env.example` de la raíz del repositorio, con un valor de ejemplo sin secretos reales.
