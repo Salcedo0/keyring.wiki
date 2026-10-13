@@ -23,9 +23,8 @@ Configuración en `backend/.prettierrc.json`: 2 espacios, comillas simples, sin 
 | Servicio | PascalCase + `Service`, en `*.service.ts` | `ContratosService` |
 | Entidad | PascalCase, en `entities/*.entity.ts` | `Propiedad` |
 | DTO | PascalCase + `Dto`, en `dto/*.dto.ts` | `GuardarContratoDto` |
-| Migración | PascalCase + timestamp, en `migrations/` | `Inicial1729000000000` |
 | Métodos y variables | camelCase | `buscarPorUsuario` |
-| Constante | MAYÚSCULAS | `CATEGORIAS_INGRESO` |
+| Constante | MAYÚSCULAS | `CATEGORIAS` |
 
 El código va en español, sin tildes ni eñes en los identificadores (`contrasena`). Los mensajes de error que llegan al usuario sí llevan tildes.
 
@@ -35,4 +34,4 @@ Un módulo por recurso, cada uno con `entities/`, `dto/`, `*.service.ts`, `*.con
 
 ## Variables de entorno
 
-Toda variable que use el código aparece en `backend/.env.example` con un valor de ejemplo. El `.env` real nunca se sube al repositorio.
+Toda variable que use el código aparece en el `.env.example` de la raíz del repositorio con un valor de ejemplo. El `.env` real nunca se sube al repositorio.
