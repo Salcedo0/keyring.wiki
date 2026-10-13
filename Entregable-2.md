@@ -16,61 +16,23 @@ Elementos 1 y 2 del Entregable 1 Parte 2: el diagrama de clases del dominio y lo
 
 ### 2.1 Diagrama simplificado: cómo se conectan Front y Back y cómo los clientes consumen la aplicación
 
-```mermaid
-flowchart LR
-  U["Cliente: navegador del usuario"] -- "1. abre la aplicación (puerto 80)" --> N["nginx: entrega la SPA"]
-  N -- "2. archivos estáticos (HTML, JS, CSS)" --> U
-  U -- "3. HTTP/JSON a /api (puerto 3000, token en Authorization)" --> A["API REST Nest.js"]
-  A -- "4. consultas SQL" --> D[("SQLite")]
-```
+<img width="1600" height="684" alt="image" src="https://github.com/user-attachments/assets/45a239c1-894c-456e-b468-ec1294c2dc40" />
+
 
 El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla directamente con la API REST. Ninguna página se recarga: el router de Vue cambia de vista y pide a la API solo los datos.
 
 ### 2.2 Diagrama de arquitectura del Front-end (SPA)
 
-```mermaid
-flowchart LR
-  subgraph CLI["Cliente: navegador"]
-    subgraph SPA["SPA Vue 3"]
-      R["Router<br>guard de sesión y rol"]
-      V["Vistas<br>una por página"]
-      C["Componentes<br>reciben props, emiten eventos"]
-      CO["Composables<br>useConsulta, useSesion"]
-      S["Servicios<br>una petición por función"]
-      H["http.ts<br>axios, token, errores en español"]
-      UT["utils<br>funciones puras y etiquetas"]
-    end
-  end
-  R --> V
-  V --> C
-  V --> CO
-  CO --> S
-  V --> S
-  C -.-> UT
-  V -.-> UT
-  S --> H
-  H -- "HTTP/JSON" --> API["Servidor: API REST"]
-```
+<img width="5080" height="4400" alt="image" src="https://github.com/user-attachments/assets/ebc7a0a3-f2fa-41ca-8c4c-01a0f5dd9f63" />
+
 
 - **Relación cliente–servidor:** la SPA corre completa en el navegador; el único contacto con el servidor es `http.ts`, que agrega el token JWT y traduce los errores. Si el back responde 401, se cierra la sesión y se vuelve al login.
 - **Capas:** el router protege las rutas (`meta.soloAdmin`); las vistas piden datos y guardan el estado de la página; los componentes nunca llaman a la API; los composables concentran la lógica repetida (consultas con sus cuatro estados y la sesión); los servicios son la única capa que conoce las rutas de la API; `utils` solo transforma datos.
 
 ### 2.3 Diagrama de arquitectura del Back-end (API REST)
 
-```mermaid
-flowchart LR
-  CLI["Cliente: SPA en el navegador"] -- "HTTP/JSON a /api" --> G
-  subgraph SRV["Servidor: API Nest.js"]
-    G["Guard JWT global<br>@Publica y @SoloAdmin"]
-    CT["Controladores<br>reciben y responden"]
-    DTO["DTO<br>validación class-validator"]
-    SV["Servicios<br>reglas de negocio y cálculos"]
-    RP["Repositorios TypeORM"]
-    G --> CT --> DTO --> SV --> RP
-  end
-  RP --> DB[("SQLite en el volumen /data")]
-  MG["Migraciones TypeORM<br>se aplican al arrancar"] --> DB
-```
+<img width="6080" height="2600" alt="image" src="https://github.com/user-attachments/assets/9eee455f-176f-4176-9940-d9eccc9c37c1" />
+
 
 - **Relación cliente–servidor:** la API es stateless; cada petición trae su token JWT y el guard global lo valida antes de llegar al controlador. Las rutas públicas llevan `@Publica()` y las de administración `@SoloAdmin()`.
 - **Capas:** controladores (sin lógica) → DTO que validan lo que llega (un campo de más responde 400) → servicios con toda la regla de negocio (cada consulta filtra por el dueño: un recurso ajeno responde 404) → repositorios TypeORM → SQLite. Las reglas que se pueden expresar en SQL se repiten como `CHECK` o `UNIQUE` en la entidad.
