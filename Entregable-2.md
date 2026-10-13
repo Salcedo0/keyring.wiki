@@ -1,64 +1,44 @@
 # Entregable 2
 
-Elementos 1 y 2 del Entregable 1 Parte 2: el diagrama de clases del dominio y los diagramas de arquitectura.
-
-Todos los diagramas están hechos en draw.io con la notación de las diapositivas del curso: marcos Cliente / Servidor, proyectos en azul, paquetes, módulos en gris, clases/archivos en blanco, flechas naranja de petición/respuesta y flechas negras de comunicación. Las fuentes editables (`.drawio`) están en esta wiki, en `images/entregable-2/`, y se abren en <https://app.diagrams.net>.
+En esta página están los elementos 1 y 2 del Entregable 1 Parte 2: el diagrama de clases y los diagramas de arquitectura.
 
 ## 1. Diagrama de clases
 
-![Diagrama de clases](images/entregable-2/diagrama-clases.png)
+<a href="https://github.com/user-attachments/assets/8e8b8822-fa97-4d3f-86fe-4e93bc35cd6d"><img width="600" alt="Diagrama de clases" src="https://github.com/user-attachments/assets/8e8b8822-fa97-4d3f-86fe-4e93bc35cd6d" /></a>
 
-El dominio tiene **cuatro clases** y **cuatro relaciones**. En la base de datos cada relación es una llave foránea:
+El modelo de KeyRing tiene cuatro clases: Usuario, Propiedad, Contrato y Transaccion. Un usuario puede tener varias propiedades, y cada propiedad puede tener varios contratos y varias transacciones. Una transacción puede estar ligada a un contrato o no, por ejemplo un gasto de aseo no viene de ningún contrato.
 
-| Relación | Llave foránea | Al eliminar el "uno" |
-| --- | --- | --- |
-| `Usuario` 1 — 0..* `Propiedad` | `propiedad.usuarioId` | Se eliminan sus propiedades (`ON DELETE CASCADE`) |
-| `Propiedad` 1 — 0..* `Contrato` | `contrato.propiedadId` | `ON DELETE CASCADE` |
-| `Propiedad` 1 — 0..* `Transaccion` | `transaccion.propiedadId` | `ON DELETE CASCADE` |
-| `Contrato` 0..1 — 0..* `Transaccion` | `transaccion.contratoId` (puede ser `null`) | La transacción se conserva, sin contrato (`ON DELETE SET NULL`) |
+En la base de datos cada relación es una llave foránea. Si se borra un usuario, se borran también sus propiedades, contratos y transacciones. Si se borra un contrato, sus transacciones no se pierden, solo quedan sin contrato.
 
-La API no deja eliminar una propiedad que ya tiene contratos o transacciones (responde `409`), así que la cascada solo actúa cuando el ADMIN elimina a un usuario.
+Los datos del inquilino (nombre, documento, correo y teléfono) no son una clase aparte, se guardan como columnas del contrato. Las categorías tampoco son una clase: son una lista fija en el back (por ejemplo Canon de arriendo, Depósito, Mantenimiento o Aseo) y cada transacción guarda el nombre de su categoría, que tiene que ser del mismo tipo que la transacción (ingreso o gasto).
 
-Notas del modelo:
-
-- **Las categorías no son una clase:** son una lista fija en el back (`CATEGORIAS`, en `transaccion.entity.ts`) y cada transacción guarda el nombre de su categoría. De ingreso: arriendo corta estancia, canon de arriendo, depósito y otros ingresos. De gasto: administración, mantenimiento, servicios públicos, comisión plataforma, aseo, e impuestos y predial. La categoría debe corresponder al tipo de la transacción.
-- **El inquilino no es una clase:** sus datos (`inquilinoNombre`, `inquilinoDocumento`, `inquilinoCorreo`, `inquilinoTelefono`) son columnas del contrato. Así el modelo queda en cuatro clases (decisión D8 en [[Decisiones]]).
-- Enumeraciones: `Rol` (ADMIN, PROPIETARIO), `TipoPropiedad` (APARTAMENTO, CASA, LOFT, ESTUDIO, LOCAL), `Modalidad` (CORTA, FIJA, AMBAS), `TipoContrato` (CORTA, FIJA), `EstadoContrato` (ACTIVO, PENDIENTE, FINALIZADO, CANCELADO) y `TipoTransaccion` (INGRESO, GASTO). La base de datos las revisa con `CHECK`.
-- Las fechas se guardan como texto `AAAA-MM-DD` para que la zona horaria nunca cambie el día, y el dinero en pesos enteros.
-- La contraseña nunca se guarda: solo su hash (`contrasenaHash`, bcrypt), que no sale en ninguna respuesta de la API.
+Algunos campos solo aceptan ciertos valores, como el rol (ADMIN o PROPIETARIO), el tipo de propiedad, la modalidad, el tipo y el estado del contrato, y el tipo de transacción. Las fechas se guardan como texto en formato AAAA-MM-DD y los valores en pesos, sin decimales.
 
 ## 2. Diagramas de arquitectura
 
-### 2.1 Diagrama simplificado: cómo se conectan Front y Back y cómo los clientes consumen la aplicación
+### 2.1 Diagrama simplificado
 
-![Arquitectura general](images/entregable-2/arquitectura-general.png)
+<a href="https://github.com/user-attachments/assets/45a239c1-894c-456e-b468-ec1294c2dc40"><img width="100%" alt="Arquitectura general" src="https://github.com/user-attachments/assets/45a239c1-894c-456e-b468-ec1294c2dc40" /></a>
 
-El navegador descarga la SPA (Vue) desde el contenedor de nginx (puerto 80). Desde ahí, los servicios de `src/services` llaman a la API REST (Nest, puerto 3000) con axios y envían el token JWT en cada petición. La API revisa el token con un guard global y lee y escribe en SQLite con TypeORM. La base vive en un volumen de Docker para no perderse al reconstruir.
+El usuario entra desde el navegador y nginx le entrega la SPA hecha en Vue. A partir de ahí la aplicación no recarga páginas: cuando necesita datos, los pide a la API REST hecha en Nest, enviando el token de la sesión. La API guarda y consulta la información en una base de datos SQLite usando TypeORM.
 
 ### 2.2 Diagrama de arquitectura del Front-end (SPA)
 
-![Arquitectura del front-end](images/entregable-2/arquitectura-frontend.png)
+<a href="https://github.com/user-attachments/assets/ce7239ac-fab9-4208-bde5-100ab502ce9b"><img width="100%" alt="Arquitectura del front-end" src="https://github.com/user-attachments/assets/ce7239ac-fab9-4208-bde5-100ab502ce9b" /></a>
 
-- **Relación cliente–servidor:** la SPA corre completa en el navegador; el único contacto con el servidor es `services/http.ts`, que agrega el token JWT y traduce los errores a español. Si el back responde 401, se cierra la sesión y se vuelve al login.
-- **Capas:**
-  - **`router/`**: las rutas y las guardias de sesión y de rol (`meta.soloAdmin`).
-  - **`views/` (VM / V)**: una página por ruta; piden los datos y guardan el estado de la página.
-  - **`components/` (V)**: piezas reutilizables (layout, tabla, gráficos, mapa, formularios). Reciben `props` y emiten eventos; nunca llaman a la API.
-  - **`composables/` (VM)**: la sesión (`useSesion`) y la carga de datos con sus cuatro estados (`useConsulta`). No hay store: los datos vienen del back y la sesión se guarda en `localStorage`.
-  - **`dtos/`, `interfaces/`, `utils/` (M)**: la forma de lo que se envía y se recibe, y funciones auxiliares (formato de pesos y fechas, validaciones, etiquetas de los enums).
-  - **`services/` (M)**: un servicio por recurso; son los únicos que conocen las rutas de la API.
+El front corre completo en el navegador y la única parte que habla con el servidor es http.ts, que agrega el token a cada petición. Si el back responde que la sesión ya no es válida, se cierra la sesión y se vuelve al login.
+
+El proyecto está dividido en capas. El router decide qué vista mostrar y no deja entrar a las páginas internas sin sesión, ni a las de administrador sin ese rol. Las vistas son las páginas y piden los datos que necesitan. Los componentes son piezas reutilizables como la tabla, los gráficos o los filtros, y nunca llaman a la API. Los composables guardan la lógica que se repite, como la sesión y la carga de datos. Los services son los únicos que conocen las rutas de la API. Los dtos y las interfaces definen qué se envía y qué se recibe, y en utils están las funciones de apoyo como el formato de pesos y fechas.
 
 ### 2.3 Diagrama de arquitectura del Back-end (API REST)
 
-![Arquitectura del back-end](images/entregable-2/arquitectura-backend.png)
+<a href="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157"><img width="100%" alt="Arquitectura del back-end" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" /></a>
 
-- **Relación cliente–servidor:** la API no guarda estado entre peticiones; cada petición trae su token JWT y el guard global lo valida antes de llegar al controlador. Las rutas públicas (login y registro) llevan `@Publica()` y las de administración `@SoloAdmin()`.
-- **Capas:**
-  - **`main.ts`, `app.module.ts` y `entorno.ts`**: arrancan la API, cargan el `.env` y configuran CORS, la validación, TypeORM, el JWT y el guard global.
-  - **Un módulo por recurso** (`autenticacion`, `usuarios`, `propiedades`, `contratos`, `transacciones`, `tablero`, `reporte`): controller (sin lógica) → service (reglas de negocio y cálculos) → repositorio de TypeORM → entidad. Los DTO validan con `class-validator` lo que llega: un campo de más responde 400.
-  - **`comun/`**: el guard de autenticación, los decoradores `@Publica()`, `@SoloAdmin()` y `@UsuarioActual()`, y las validaciones de fechas.
-  - **Base de datos**: SQLite con cuatro tablas (`usuario`, `propiedad`, `contrato`, `transaccion`). TypeORM crea las tablas a partir de las entidades.
-- **Seguridad de los datos:** cada servicio filtra por el dueño; un recurso de otro propietario responde 404, igual que uno que no existe.
+Cada petición que llega a la API trae el token de la sesión, y un guard global lo revisa antes de que llegue al controlador. Las rutas de login y registro son públicas, y las de administración solo las puede usar un ADMIN.
+
+El back tiene un módulo por cada recurso: autenticacion, usuarios, propiedades, contratos, transacciones y tablero. Dentro de cada módulo, el controller recibe la petición, los DTO validan los datos que llegan y el service tiene las reglas de negocio. Por ejemplo, cada usuario solo puede ver y modificar sus propias propiedades, contratos y transacciones. Los services guardan y consultan la información con TypeORM, que además crea las tablas a partir de las entidades.
+
+Algunos módulos usan el service de otro: autenticacion usa el de usuarios, tablero usa el de transacciones, y contratos y transacciones usan el de propiedades. En la carpeta comun están el guard, los decoradores y las validaciones que comparten todos los módulos.
 
 ## Enlaces
 
