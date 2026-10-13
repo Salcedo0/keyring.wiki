@@ -1,6 +1,6 @@
-# Pantallazos
+# FullStack
 
-Las tres secciones más importantes de la aplicación, y la página de administración que resume todo el negocio. Las capturas son de la aplicación corriendo con datos de demostración.
+Pantallazos de la aplicación FullStack (Vue + Nest) corriendo con datos de demostración: las tres secciones más importantes, y la página de administración que resume todo el negocio.
 
 ## 1. Dashboard
 

@@ -5,13 +5,13 @@
 - [[Entregable]]
 - [[Guía de estilo|Guia-de-estilo]]
 - [[Reglas de programación|Reglas-de-programacion]]
-- [[Pantallazos]]
 
 **Entregable 1 — Parte 2**
 
 - [[Entregable 2|Entregable-2]]
 - [[Guía de estilo (Back-end)|Guia-de-estilo-Backend]]
 - [[Reglas de programación (Back-end)|Reglas-de-programacion-Backend]]
+- [[FullStack]]
 
 **Documentación técnica**
 
