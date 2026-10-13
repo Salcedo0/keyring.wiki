@@ -4,48 +4,7 @@ Elementos 1 y 2 del Entregable 1 Parte 2: el diagrama de clases del dominio y lo
 
 ## 1. Diagrama de clases
 
-```mermaid
-classDiagram
-  direction LR
-  class Usuario {
-    id: number
-    nombre: string
-    correo: string
-    contrasenaHash: string
-    rol: Rol
-  }
-  class Propiedad {
-    id: number
-    nombre: string
-    direccion: string
-    ciudad: string
-    tipo: TipoPropiedad
-    modalidad: Modalidad
-    latitud: number
-    longitud: number
-  }
-  class Contrato {
-    id: number
-    inquilino: Inquilino
-    tipo: TipoContrato
-    fechaInicio: string
-    fechaFin: string
-    valor: number
-    estado: EstadoContrato
-  }
-  class Transaccion {
-    id: number
-    tipo: TipoTransaccion
-    categoria: CategoriaTransaccion
-    monto: number
-    fecha: string
-    descripcion: string
-  }
-  Propiedad "*" --> "1" Usuario : dueño
-  Contrato "*" --> "1" Propiedad : propiedad
-  Transaccion "*" --> "1" Propiedad : propiedad
-  Transaccion "*" --> "0..1" Contrato : contrato
-```
+<img width="709" height="816" alt="image" src="https://github.com/user-attachments/assets/8e8b8822-fa97-4d3f-86fe-4e93bc35cd6d" />
 
 - Cuatro clases de dominio, una de ellas el usuario. Las flechas van en el sentido en que se navega en el código: cada propiedad conoce a su dueño, cada contrato a su propiedad, y cada transacción a su propiedad y, si aplica, a su contrato.
 - En la base, cada relación es una llave foránea: `propiedad.usuarioId`, `contrato.propiedadId`, `transaccion.propiedadId` y `transaccion.contratoId` (opcional). Al borrar un usuario se borran en cascada sus propiedades, contratos y transacciones; al borrar un contrato, sus transacciones quedan con `contratoId` vacío (`ON DELETE SET NULL`).
