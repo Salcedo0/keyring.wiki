@@ -32,7 +32,7 @@ El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla 
 
 ### 2.3 Diagrama de arquitectura del Back-end (API REST)
 
-<img width="600" height="900" alt="image" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" />
+<img width="1000" height="822" alt="image" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" />
 
 
 - **Relación cliente–servidor:** la API es stateless; cada petición trae su token JWT y el guard global lo valida antes de llegar al controlador. Las rutas públicas llevan `@Publica()` y las de administración `@SoloAdmin()`.
