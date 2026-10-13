@@ -16,7 +16,7 @@ Elementos 1 y 2 del Entregable 1 Parte 2: el diagrama de clases del dominio y lo
 
 ### 2.1 Diagrama simplificado: cómo se conectan Front y Back y cómo los clientes consumen la aplicación
 
-<img width="900" height="800" alt="image" src="https://github.com/user-attachments/assets/45a239c1-894c-456e-b468-ec1294c2dc40" />
+<img width="700" height="800" alt="image" src="https://github.com/user-attachments/assets/45a239c1-894c-456e-b468-ec1294c2dc40" />
 
 
 El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla directamente con la API REST. Ninguna página se recarga: el router de Vue cambia de vista y pide a la API solo los datos.
@@ -32,7 +32,7 @@ El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla 
 
 ### 2.3 Diagrama de arquitectura del Back-end (API REST)
 
-<img width="800" height="1000" alt="image" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" />
+<img width="600" height="900" alt="image" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" />
 
 
 - **Relación cliente–servidor:** la API es stateless; cada petición trae su token JWT y el guard global lo valida antes de llegar al controlador. Las rutas públicas llevan `@Publica()` y las de administración `@SoloAdmin()`.
