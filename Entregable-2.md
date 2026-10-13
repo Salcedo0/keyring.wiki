@@ -23,7 +23,8 @@ El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla 
 
 ### 2.2 Diagrama de arquitectura del Front-end (SPA)
 
-<img width="5080" height="4400" alt="image" src="https://github.com/user-attachments/assets/ebc7a0a3-f2fa-41ca-8c4c-01a0f5dd9f63" />
+<img width="974" height="843" alt="image" src="https://github.com/user-attachments/assets/ce7239ac-fab9-4208-bde5-100ab502ce9b" />
+
 
 
 - **Relación cliente–servidor:** la SPA corre completa en el navegador; el único contacto con el servidor es `http.ts`, que agrega el token JWT y traduce los errores. Si el back responde 401, se cierra la sesión y se vuelve al login.
@@ -31,7 +32,7 @@ El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla 
 
 ### 2.3 Diagrama de arquitectura del Back-end (API REST)
 
-<img width="6080" height="2600" alt="image" src="https://github.com/user-attachments/assets/9eee455f-176f-4176-9940-d9eccc9c37c1" />
+<img width="1436" height="619" alt="image" src="https://github.com/user-attachments/assets/27fb299a-a961-4738-891c-a4fd26cf1157" />
 
 
 - **Relación cliente–servidor:** la API es stateless; cada petición trae su token JWT y el guard global lo valida antes de llegar al controlador. Las rutas públicas llevan `@Publica()` y las de administración `@SoloAdmin()`.
