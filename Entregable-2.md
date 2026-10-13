@@ -23,7 +23,7 @@ El navegador descarga una sola vez la SPA desde nginx; desde ahí, la SPA habla 
 
 ### 2.2 Diagrama de arquitectura del Front-end (SPA)
 
-<img width="900" height="800" alt="image" src="https://github.com/user-attachments/assets/ce7239ac-fab9-4208-bde5-100ab502ce9b" />
+<img width="700" height="1000" alt="image" src="https://github.com/user-attachments/assets/ce7239ac-fab9-4208-bde5-100ab502ce9b" />
 
 
 
